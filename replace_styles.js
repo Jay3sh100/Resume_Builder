@@ -1,0 +1,24 @@
+const fs = require('fs');
+const path = require('path');
+const dir = 'e:/ttt/AI Resume BUilder/resume-pilot/src/app/vault/sections';
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.tsx'));
+files.forEach(f => {
+  const p = path.join(dir, f);
+  let content = fs.readFileSync(p, 'utf8');
+  content = content.replace(/className="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm"/g, 'className="input-premium"');
+  content = content.replace(/className="flex min-h-\[80px\] w-full rounded-md border bg-background px-3 py-2 text-sm"/g, 'className="input-premium min-h-[120px] py-3 resize-y"');
+  content = content.replace(/className="flex h-10 w-full rounded-md border bg-muted px-3 py-2 text-sm text-muted-foreground cursor-not-allowed"/g, 'className="input-premium bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed"');
+  content = content.replace(/text-2xl font-semibold tracking-tight/g, 'text-[24px] font-semibold tracking-tight text-[#111827] mb-2" style={{ fontFamily: "var(--font-heading)" }}');
+  content = content.replace(/<label className="text-sm font-medium">/g, '<label className="block text-[13px] font-medium text-[#111827] mb-1.5">');
+  content = content.replace(/text-xs text-muted-foreground/g, 'text-[12px] text-[#64748B]');
+  content = content.replace(/text-sm font-semibold/g, 'text-[14px] font-semibold text-[#111827]');
+  content = content.replace(/bg-secondary hover:bg-secondary\/80 text-secondary-foreground/g, 'btn-secondary');
+  content = content.replace(/bg-primary hover:bg-primary\/90 text-primary-foreground/g, 'btn-premium');
+  content = content.replace(/border rounded-xl p-4 mb-4 relative group/g, 'bg-white border border-[#E2E8F0] rounded-xl p-6 mb-4 relative group shadow-sm');
+  content = content.replace(/bg-muted\/50/g, 'bg-[#F8FAFC]');
+  content = content.replace(/text-muted-foreground/g, 'text-[#64748B]');
+  content = content.replace(/bg-background/g, 'bg-white');
+  content = content.replace(/border-destructive\/50 text-destructive hover:bg-destructive\/10/g, 'border-[#FEE2E2] text-[#F43F5E] hover:bg-[#FFF1F2]');
+  fs.writeFileSync(p, content);
+});
+console.log('Updated sections.');

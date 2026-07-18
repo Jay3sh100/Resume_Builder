@@ -1,0 +1,159 @@
+/* ═══════════════════════════════════════════════════════
+   Switch — Auth Page Design System
+   ═══════════════════════════════════════════════════════ */
+
+.auth-mesh {
+  background-color: hsl(var(--background));
+  background-image: 
+    radial-gradient(ellipse at 15% 50%, rgba(37, 99, 235, 0.03) 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 30%, rgba(37, 99, 235, 0.02) 0%, transparent 40%);
+}
+
+.auth-dot-grid {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Glass card base (for illustrations) ── */
+.glass-workflow-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(17, 24, 39, 0.04);
+  border-radius: 12px;
+  box-shadow: 
+    0 12px 32px -8px rgba(17, 24, 39, 0.06),
+    0 4px 12px -4px rgba(17, 24, 39, 0.03);
+}
+
+/* ── Auth form card ── */
+.auth-form-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 20px;
+  box-shadow: 
+    0 24px 48px -12px rgba(17, 24, 39, 0.08),
+    0 8px 24px -8px rgba(17, 24, 39, 0.04);
+}
+
+/* ── Input field ── */
+.auth-field {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 8px;
+  height: 44px;
+  transition: all 0.2s ease;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.02) inset;
+}
+
+.auth-field:focus {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-field::placeholder {
+  color: rgba(17, 24, 39, 0.4);
+  transition: opacity 0.2s ease;
+}
+
+.auth-field:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* ── Primary CTA ── */
+.auth-cta-primary {
+  background: #111827;
+  color: #ffffff;
+  border-radius: 8px;
+  height: 44px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.auth-cta-primary:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);
+}
+
+.auth-cta-primary:active {
+  transform: translateY(0px);
+}
+
+.auth-cta-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Spinner ── */
+@keyframes authRotate {
+  to { transform: rotate(360deg); }
+}
+.auth-spin { animation: authRotate 0.6s linear infinite; }
+
+/* ── Ghost button ── */
+.auth-cta-ghost {
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 8px;
+  height: 44px;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: #111827;
+}
+
+.auth-cta-ghost:hover {
+  background: rgba(17, 24, 39, 0.02);
+  border-color: rgba(17, 24, 39, 0.2);
+}
+
+/* ── Google button ── */
+.auth-google-btn {
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 8px;
+  height: 44px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  color: #111827;
+}
+
+.auth-google-btn:hover {
+  background: rgba(17, 24, 39, 0.02);
+  border-color: rgba(17, 24, 39, 0.2);
+}
+
+/* ── Badge ── */
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(17, 24, 39, 0.6);
+  font-weight: 500;
+  padding: 4px 10px;
+  background: rgba(17, 24, 39, 0.04);
+  border-radius: 20px;
+}
+
+/* ── Link underline ── */
+.auth-link-underline {
+  position: relative;
+  color: #2563EB;
+}
+.auth-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #2563EB;
+  transition: width 0.2s ease;
+}
+.auth-link-underline:hover::after {
+  width: 100%;
+}

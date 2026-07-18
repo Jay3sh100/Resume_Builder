@@ -1,0 +1,255 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String            @id @default(uuid())
+  supabaseId       String            @unique
+  name             String?
+  email            String            @unique
+  createdAt        DateTime          @default(now())
+  careerProfile    CareerProfile?
+  jobDescriptions  JobDescription[]
+  generatedResumes GeneratedResume[]
+  applications     Application[]
+  apiUsages        ApiUsage[]
+  resumeTemplates  ResumeTemplate[]
+  optimizationPlans OptimizationPlan[]
+
+  @@index([supabaseId])
+  @@index([email])
+}
+
+model ApiUsage {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  month     String   // Format: "YYYY-MM"
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, month])
+  @@index([userId])
+}
+
+model CareerProfile {
+  id                  String          @id @default(uuid())
+  userId              String          @unique
+  user                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName            String?
+  phone               String?
+  location            String?
+  portfolioUrl        String?
+  linkedinUrl         String?
+  githubUrl           String?
+  professionalSummary String?
+  completionPercent   Int             @default(0)
+  experiences         Experience[]
+  projects            Project[]
+  skills              Skill[]
+  certifications      Certification[]
+  education           Education[]
+  awards              Award[]
+  languages           Language[]
+  updatedAt           DateTime        @updatedAt
+
+  @@index([userId])
+}
+
+model Experience {
+  id               String        @id @default(uuid())
+  profileId        String
+  profile          CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  company          String
+  position         String
+  startDate        DateTime
+  endDate          DateTime?
+  isCurrent        Boolean       @default(false)
+  responsibilities String[]
+  achievements     String[]
+  tools            String[]
+  technologies     String[]
+  domain           String?
+  methodology      String?
+  teamSize         String?
+  stakeholders     String?
+  metrics          String?
+  order            Int           @default(0)
+
+  @@index([profileId])
+}
+
+model Project {
+  id               String        @id @default(uuid())
+  profileId        String
+  profile          CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name             String
+  problem          String?
+  solution         String?
+  role             String?
+  responsibilities String[]
+  technologies     String[]
+  outcome          String?
+  metrics          String?
+  order            Int           @default(0)
+
+  @@index([profileId])
+}
+
+model Skill {
+  id        String        @id @default(uuid())
+  profileId String
+  profile   CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  category  String // technical | functional | soft | domain
+
+  @@index([profileId])
+}
+
+model Certification {
+  id            String        @id @default(uuid())
+  profileId     String
+  profile       CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title         String
+  issuer        String?
+  issueDate     DateTime?
+  credentialUrl String?
+
+  @@index([profileId])
+}
+
+model Education {
+  id        String        @id @default(uuid())
+  profileId String
+  profile   CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  degree    String
+  college   String
+  year      String
+  gpa       String?
+
+  @@index([profileId])
+}
+
+model Award {
+  id        String        @id @default(uuid())
+  profileId String
+  profile   CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title     String
+  issuer    String?
+  year      String?
+
+  @@index([profileId])
+}
+
+model Language {
+  id          String        @id @default(uuid())
+  profileId   String
+  profile     CareerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name        String
+  proficiency String // native | fluent | professional | conversational | basic
+
+  @@index([profileId])
+}
+
+model JobDescription {
+  id                        String            @id @default(uuid())
+  userId                    String
+  user                      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title                     String?
+  company                   String?
+  rawContent                String
+  extractedSkills           String[]
+  extractedTechnologies     String[]
+  extractedResponsibilities String[]
+  extractedKeywords         String[]
+  requiredExperience        String?
+  niceToHaveSkills          String[]
+  education                 String[]
+  certifications            String[]
+  atsPriority               Json?
+  semanticKeywords          Json?
+  createdAt                 DateTime          @default(now())
+  generatedResumes          GeneratedResume[]
+  optimizationPlans         OptimizationPlan[]
+
+  @@index([userId])
+}
+
+model GeneratedResume {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId           String
+  job             JobDescription @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  templateId      String?
+  template        ResumeTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  title           String
+  structuredContent Json // full tailored resume as structured JSON (source of truth for preview/export)
+  atsScore        Int
+  originalAtsScore Int? // Score before optimization
+  keywordMatch    Json
+  skillsMatch     Json?
+  reqMatch        Json?
+  missingKeywords String[]
+  strengths       String[]
+  weaknesses      String[]
+  suggestions     String[]
+  docxUrl         String?
+  pdfUrl          String?
+  version         Int            @default(1)
+  createdAt       DateTime       @default(now())
+
+  @@index([userId])
+  @@index([jobId])
+}
+
+model Application {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company     String
+  role        String
+  status      String // applied | interview | rejected | offer
+  appliedDate DateTime?
+  notes       String?
+  resumeId    String?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model ResumeTemplate {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String
+  originalFileUrl String?
+  fonts           Json?
+  margins         Json?
+  spacing         Json?
+  bulletStyle     String?
+  pageLayout      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  generatedResumes GeneratedResume[]
+
+  @@index([userId])
+}
+
+model OptimizationPlan {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId           String
+  job             JobDescription @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  plan            Json           // The structured optimization plan from AI
+  status          String         @default("pending") // pending | approved 
+  createdAt       DateTime       @default(now())
+
+  @@index([userId])
+  @@index([jobId])
+}
